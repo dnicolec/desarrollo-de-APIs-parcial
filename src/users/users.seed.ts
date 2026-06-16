@@ -4,14 +4,15 @@ import { User } from './user.entity';
 export async function seedUsers(dataSource: DataSource) {
   const userRepo = dataSource.getRepository(User);
 
-  const existing = await userRepo.findOne({ where: { email: 'john@example.com' } });
+  const existing = await userRepo.findOne({ where: { email: 'juan@email.com' } });
   if (existing) return;
 
   await userRepo.save({
-    name: 'John Doe',
-    email: 'john@example.com',
+    name: 'Juan Valencia',
+    email: 'juan@email.com',
     password: '1234',
   });
 
   console.log('Seed: usuario creado');
 }
+  
